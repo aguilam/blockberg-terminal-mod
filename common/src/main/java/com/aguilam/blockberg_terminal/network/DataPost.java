@@ -16,7 +16,7 @@ public class DataPost {
     public static CompletableFuture<HttpResponse<String>> postBarrelData(JsonArray barrelDataList) {
         HttpClient httpClient = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create(ConfigManager.apiUrl + "/barrels"))
+            .uri(URI.create(ConfigManager.apiUrl + "/signs"))
             .header("Content-Type", "application/json")
             .header("Authorization", "Bearer " + ConfigManager.apiKey)
             .POST(HttpRequest.BodyPublishers.ofString(barrelDataList.toString()))
@@ -28,7 +28,7 @@ public class DataPost {
     public static CompletableFuture<HttpResponse<String>> sendBarrelItemsToServer(JsonObject json) {
         HttpClient httpClient = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create(ConfigManager.apiUrl + "/barrels/items"))
+            .uri(URI.create(ConfigManager.apiUrl + "/snapshots"))
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(json.toString()))
             .build();
@@ -38,7 +38,7 @@ public class DataPost {
     
     public static CompletableFuture<HttpResponse<String>> getBarrelInfo(int barrelid) {
         HttpClient httpClient = HttpClient.newHttpClient();
-        String url = ConfigManager.apiUrl + "/barrels/" + barrelid;
+        String url = ConfigManager.apiUrl + "/barrels/" + barrelid + "/items";
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(url))
             .GET()
@@ -50,7 +50,7 @@ public class DataPost {
     public static CompletableFuture<HttpResponse<String>> searchBarrels(String searchTerm, int page) {
         HttpClient httpClient = HttpClient.newHttpClient();
         String encodedSearchTerm = URLEncoder.encode(searchTerm, StandardCharsets.UTF_8);
-        String requestUrl = ConfigManager.apiUrl + "/barrels" + "?query=" + encodedSearchTerm + "&page=" + page + "&page_size=10";
+        String requestUrl = ConfigManager.apiUrl + "/signs" + "?query=" + encodedSearchTerm + "&page=" + page + "&page_size=10";
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(requestUrl))
             .GET()

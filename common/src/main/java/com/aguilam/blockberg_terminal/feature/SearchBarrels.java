@@ -82,7 +82,7 @@ public class SearchBarrels {
                             Component.translatable("blockberg_terminal.previous_page")
                                 .withColor(TextColor.AQUA)
                                 .withStyle(style -> 
-                                    style.withClickEvent(new ClickEvent.RunCommand("/searchbarrel " + (offers.page - 1) + " " + searchTerm)))
+                                    style.withClickEvent(new ClickEvent.RunCommand("/bbt searchbarrel " + (offers.page - 1) + " " + searchTerm)))
                         );
                     }
                     int totalPages = (offers.total + offers.limit - 1) / offers.limit;
@@ -92,7 +92,7 @@ public class SearchBarrels {
                                 Component.translatable("blockberg_terminal.next_page")
                                     .withColor(TextColor.AQUA)
                                     .withStyle(style ->
-                                        style.withClickEvent(new ClickEvent.RunCommand("/searchbarrel " + (offers.page + 1) + " " + searchTerm)))
+                                        style.withClickEvent(new ClickEvent.RunCommand("/bbt searchbarrel " + (offers.page + 1) + " " + searchTerm)))
                         );
                     }
                     client.player.sendSystemMessage(paginationText);

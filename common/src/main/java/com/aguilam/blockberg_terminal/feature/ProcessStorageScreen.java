@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -84,6 +85,7 @@ public class ProcessStorageScreen {
                     JsonObject item = new JsonObject();
                     item.addProperty("name", itemName);
                     item.addProperty("quantity", stack.getCount());
+                    item.addProperty("minecraftId", BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
                     itemsArray.add(item);
                 }
             }

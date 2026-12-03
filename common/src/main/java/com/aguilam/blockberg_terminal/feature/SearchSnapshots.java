@@ -62,7 +62,7 @@ public class SearchSnapshots {
                             paginationText = paginationText.append(
                                 Component.translatable("blockberg_terminal.previous_page")
                                     .withStyle(style -> style.withColor(TextColor.AQUA.getValue())
-                                        .withClickEvent(new ClickEvent.RunCommand("/searchitems " + (snapshots.page - 1) + " " + itemName)))
+                                        .withClickEvent(new ClickEvent.RunCommand("/bbt searchitems " + (snapshots.page - 1) + " " + itemName)))
                             );
                         }
                         int totalPages = (snapshots.total + snapshots.limit - 1) / snapshots.limit;
@@ -71,7 +71,7 @@ public class SearchSnapshots {
                             paginationText = paginationText.append(
                                     Component.translatable("blockberg_terminal.next_page")
                                         .withStyle(style -> style.withColor(TextColor.AQUA.getValue())
-                                            .withClickEvent(new ClickEvent.RunCommand("/searchitems" + (snapshots.page + 1) + " " + itemName)))
+                                            .withClickEvent(new ClickEvent.RunCommand("/bbt searchitems" + (snapshots.page + 1) + " " + itemName)))
                             );
                         }
                         client.player.sendSystemMessage(paginationText);
